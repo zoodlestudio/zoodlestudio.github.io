@@ -241,6 +241,16 @@ section { padding-block: 80px; }
 .site-footer--full h3 { margin: 0 0 4px; font-size: 0.85rem; letter-spacing: 1.4px; text-transform: uppercase; color: var(--gold); }
 .footer-brand .brand { margin-bottom: 14px; }
 .footer-brand p { margin: 0; max-width: 34ch; }
+.site-footer--full .footer-social { margin-top: 36px; justify-content: flex-start; gap: 12px; }
+.site-footer .ig-pill {
+  display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px 9px 14px; border-radius: 999px;
+  background: linear-gradient(45deg, #F58529 0%, #DD2A7B 50%, #8134AF 100%); color: #fff; font-weight: 700;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35); transition: transform 0.15s, box-shadow 0.15s;
+}
+.site-footer .ig-pill:hover { color: #fff; transform: translateY(-2px); box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35); }
+.site-footer .ig-pill:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.ig-icon { width: 20px; height: 20px; flex: none; }
+.site-footer--full .footer-social + .footer-base { margin-top: 22px; }
 .site-footer--full .footer-base { margin-top: 40px; padding-top: 22px; border-top: 1px solid rgba(148, 163, 184, 0.2); font-size: 0.88rem; color: #64748B; }
 
 /* ── Legal pages ── */
