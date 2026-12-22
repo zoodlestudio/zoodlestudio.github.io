@@ -35,7 +35,9 @@ body {
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
-img { max-width: 100%; display: block; }
+/* height:auto keeps every image at its natural shape: without it, the HTML height attribute
+   (e.g. 440) stays fixed while CSS shrinks the width on phones, stretching the picture. */
+img { max-width: 100%; height: auto; display: block; }
 a { color: var(--royal); }
 a:focus-visible, button:focus-visible, .btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -57,7 +59,7 @@ a:focus-visible, button:focus-visible, .btn:focus-visible { outline: 3px solid v
   display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none;
   font-weight: 700; font-size: 1.2rem; letter-spacing: 1.4px; text-transform: uppercase; white-space: nowrap;
 }
-.brand img { width: 40px; height: 40px; border-radius: 12px; object-fit: cover; box-shadow: 0 0 0 2px var(--gold); }
+.brand img { width: 40px; height: 40px; aspect-ratio: 1 / 1; flex: none; border-radius: 12px; object-fit: cover; box-shadow: 0 0 0 2px var(--gold); }
 .brand span b { color: var(--gold); }
 .nav { display: flex; align-items: center; gap: 6px; }
 .nav a { color: #DCE6FF; text-decoration: none; font-weight: 600; padding: 8px 12px; border-radius: 12px; transition: color 0.15s, background 0.15s; }
@@ -136,13 +138,33 @@ a:focus-visible, button:focus-visible, .btn:focus-visible { outline: 3px solid v
 .eyebrow { display: inline-block; padding: 6px 14px; border-radius: 99px; background: rgba(250, 204, 21, 0.16); color: var(--gold); font-weight: 700; letter-spacing: 0.8px; font-size: 0.9rem; border: 1px solid rgba(250, 204, 21, 0.4); }
 .slide h1, .slide-title { margin: 16px 0 14px; font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1.02; font-weight: 700; text-shadow: 0 5px 0 var(--royal-ink); }
 .gold { color: var(--gold); }
+
+/* ── Chunky 3D "COZY SHELF" sticker logo (hero) ── */
+.game-logo { display: flex; width: fit-content; align-items: center; gap: 14px; margin: 18px 0 -2px; transform: rotate(-2deg); }
+.game-logo img {
+  width: clamp(56px, 6vw, 72px); height: auto; aspect-ratio: 1 / 1; flex: none; object-fit: contain; border-radius: 22%;
+  box-shadow: 0 0 0 3px #7A4A1E, 0 0 0 7px #fff, 0 7px 0 4px var(--royal-ink);
+}
+/* Three stacked copies of the word: white sticker border (with a 3D drop), brown outline, gold face. */
+.game-logo-word {
+  position: relative; display: inline-block; font-size: clamp(2rem, 4.4vw, 3.1rem); font-weight: 700;
+  line-height: 1; letter-spacing: 1px; white-space: nowrap; padding: 4px 2px 8px;
+  background: linear-gradient(180deg, #FFFBEA 0%, #FFF1C2 42%, #FFD54A 58%, #FFB800 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.game-logo-word span { color: inherit; }
+.game-logo-word::before, .game-logo-word::after {
+  content: attr(data-text); position: absolute; inset: 0; z-index: -1; padding: inherit;
+}
+.game-logo-word::before { -webkit-text-stroke: 14px #fff; color: #fff; text-shadow: 0 7px 0 var(--royal-ink), 0 10px 18px rgba(8, 14, 50, 0.45); }
+.game-logo-word::after { -webkit-text-stroke: 7px #7A4A1E; color: #7A4A1E; }
 .slide .lead { margin: 0 0 30px; font-size: 1.22rem; color: #DCE6FF; max-width: 36ch; }
 .slide .ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
 .slide .note { margin-top: 16px; font-size: 0.95rem; color: #B8C7F5; }
 .slide-art { position: relative; display: grid; place-items: center; }
 .slide-art .halo { position: absolute; width: 88%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(250, 204, 21, 0.45), rgba(250, 204, 21, 0) 68%); animation: pulse 2.4s ease-in-out infinite; }
-.slide-art .shop { position: relative; width: min(460px, 100%); animation: bob 3.2s ease-in-out infinite; filter: drop-shadow(0 18px 22px rgba(8, 14, 50, 0.45)); }
-.slide-art .zoodi { position: absolute; left: -2%; bottom: -4%; width: 32%; max-width: 160px; border-radius: 26%; box-shadow: 0 0 0 5px var(--gold), var(--shadow); transform: rotate(-6deg); }
+.slide-art .shop { position: relative; width: min(460px, 100%); height: auto; aspect-ratio: auto; object-fit: contain; animation: bob 3.2s ease-in-out infinite; filter: drop-shadow(0 18px 22px rgba(8, 14, 50, 0.45)); }
+.slide-art .zoodi { position: absolute; left: -2%; bottom: -4%; width: clamp(96px, 30%, 150px); height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 26%; box-shadow: 0 0 0 5px var(--gold), var(--shadow); transform: rotate(-6deg); }
 .lv-tag {
   position: absolute; right: 6%; top: 6%; padding: 8px 18px; border-radius: 999px;
   background: linear-gradient(#FFE27A, #FFB800); color: var(--cocoa); font-weight: 700; font-size: 1.3rem;
@@ -278,9 +300,11 @@ section { padding-block: 80px; }
   .slide-grid { grid-template-columns: 1fr; gap: 20px; text-align: center; min-height: 0; padding-block: 32px 120px; }
   .slide .lead { margin-inline: auto; }
   .slide .ctas { justify-content: center; }
+  .slide-copy .game-logo { margin-inline: auto; }
   .slide-art { order: -1; }
   .slide-art .shop { width: min(300px, 76%); }
-  .slide-art .zoodi { width: 26%; left: 8%; }
+  .slide-art .zoodi { width: 96px; height: 96px; left: 8%; }
+  .game-logo { margin-top: 14px; }
   .dots { bottom: 60px; }
 
   .story-grid { grid-template-columns: 1fr; gap: 36px; text-align: center; }
