@@ -60,6 +60,7 @@ a:focus-visible, button:focus-visible, .btn:focus-visible { outline: 3px solid v
   font-weight: 700; font-size: 1.2rem; letter-spacing: 1.4px; text-transform: uppercase; white-space: nowrap;
 }
 .brand img { width: 40px; height: 40px; aspect-ratio: 1 / 1; flex: none; border-radius: 12px; object-fit: cover; box-shadow: 0 0 0 2px var(--gold); }
+.site-header .brand img { width: 42px; height: 42px; border-radius: 10px; object-fit: contain; }
 .brand span b { color: var(--gold); }
 .nav { display: flex; align-items: center; gap: 6px; }
 .nav a { color: #DCE6FF; text-decoration: none; font-weight: 600; padding: 8px 12px; border-radius: 12px; transition: color 0.15s, background 0.15s; }
@@ -140,10 +141,10 @@ a:focus-visible, button:focus-visible, .btn:focus-visible { outline: 3px solid v
 .gold { color: var(--gold); }
 
 /* ── Chunky 3D "COZY SHELF" sticker logo (hero) ── */
-.game-logo { display: flex; width: fit-content; align-items: center; gap: 14px; margin: 18px 0 -2px; transform: rotate(-2deg); }
+.game-logo { display: flex; width: fit-content; align-items: center; gap: 18px; margin: 18px 0 -2px; transform: rotate(-2deg); }
 .game-logo img {
-  width: clamp(56px, 6vw, 72px); height: auto; aspect-ratio: 1 / 1; flex: none; object-fit: contain; border-radius: 22%;
-  box-shadow: 0 0 0 3px #7A4A1E, 0 0 0 7px #fff, 0 7px 0 4px var(--royal-ink);
+  width: 140px; height: 140px; aspect-ratio: 1 / 1; flex: none; object-fit: contain;
+  border-radius: 24px; border: 3px solid #FACC15; box-shadow: 0 8px 0 var(--royal-ink), 0 14px 26px rgba(8, 14, 50, 0.45);
 }
 /* Three stacked copies of the word: white sticker border (with a 3D drop), brown outline, gold face. */
 .game-logo-word {
@@ -164,7 +165,7 @@ a:focus-visible, button:focus-visible, .btn:focus-visible { outline: 3px solid v
 .slide-art { position: relative; display: grid; place-items: center; }
 .slide-art .halo { position: absolute; width: 88%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(250, 204, 21, 0.45), rgba(250, 204, 21, 0) 68%); animation: pulse 2.4s ease-in-out infinite; }
 .slide-art .shop { position: relative; width: min(460px, 100%); height: auto; aspect-ratio: auto; object-fit: contain; animation: bob 3.2s ease-in-out infinite; filter: drop-shadow(0 18px 22px rgba(8, 14, 50, 0.45)); }
-.slide-art .zoodi { position: absolute; left: -2%; bottom: -4%; width: clamp(96px, 30%, 150px); height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 26%; box-shadow: 0 0 0 5px var(--gold), var(--shadow); transform: rotate(-6deg); }
+.slide-art .zoodi { position: absolute; left: -2%; bottom: -4%; width: 92px; height: 92px; aspect-ratio: 1 / 1; object-fit: contain; border-radius: 26%; box-shadow: 0 0 0 5px var(--gold), var(--shadow); transform: rotate(-6deg); }
 .lv-tag {
   position: absolute; right: 6%; top: 6%; padding: 8px 18px; border-radius: 999px;
   background: linear-gradient(#FFE27A, #FFB800); color: var(--cocoa); font-weight: 700; font-size: 1.3rem;
@@ -303,8 +304,9 @@ section { padding-block: 80px; }
   .slide-copy .game-logo { margin-inline: auto; }
   .slide-art { order: -1; }
   .slide-art .shop { width: min(300px, 76%); }
-  .slide-art .zoodi { width: 96px; height: 96px; left: 8%; }
-  .game-logo { margin-top: 14px; }
+  .slide-art .zoodi { left: 8%; }
+  .game-logo { margin-top: 14px; flex-direction: column; gap: 12px; }
+  .game-logo img { width: 110px; height: 110px; }
   .dots { bottom: 60px; }
 
   .story-grid { grid-template-columns: 1fr; gap: 36px; text-align: center; }
