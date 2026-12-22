@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cozy Shelf by Zoodle Studio · Play the cozy sorting game in your browser</title>
-  <meta name="description" content="Cozy Shelf is a cozy 2.5D triple-match sorting game by Zoodle Studio. Drag treats and toys onto wooden shelves, clear sets of three, and play free in your browser.">
+  <title>Zoodle Studio · Play Cozy Shelf free in your browser</title>
+  <meta name="description" content="Zoodle Studio makes cozy casual games. Play Cozy Shelf, our 2.5D triple-match sorting game, free in your browser, and learn how to play with our sorting tips.">
   <link rel="canonical" href="https://zoodle.studio/">
   <meta name="theme-color" content="#243B94">
   <link rel="icon" type="image/png" sizes="32x32" href="/img/icon-32.png">
   <link rel="apple-touch-icon" href="/img/icon-180.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Zoodle Studio">
-  <meta property="og:title" content="Cozy Shelf · Play free in your browser">
-  <meta property="og:description" content="A cozy 2.5D sorting game: match three, tidy the shelves, decorate your shop.">
+  <meta property="og:title" content="Play Cozy Shelf Now! · Zoodle Studio">
+  <meta property="og:description" content="A cozy 2.5D sorting game: match three, tidy the shelves, decorate your shop. Free in your browser.">
   <meta property="og:url" content="https://zoodle.studio/">
   <meta property="og:image" content="https://zoodle.studio/img/og-card.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -32,134 +32,279 @@
   }
   </script>
 </head>
-<body>
+<body class="home">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ── Sticky top navbar ── -->
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="/" aria-label="Zoodle Studio home">
-        <img src="/img/icon-180.png" alt="" width="40" height="40">
+        <img src="/img/zoodi.jpg" alt="" width="40" height="40">
         <span>Zoodle <b>Studio</b></span>
       </a>
-      <nav class="nav" aria-label="Main">
-        <a href="#features">Features</a>
-        <a href="#shops">Shops</a>
-        <a href="#studio">Studio</a>
-        <a href="/play/">Play</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav" id="main-nav" aria-label="Main">
+        <a href="#games">Games</a>
+        <a href="#web-games">Web Games</a>
+        <a href="#our-story">Our Story</a>
+        <a href="#how-to-play">How to Play</a>
+        <a href="#support">Support</a>
+        <a class="pill" href="/play/">Play Now</a>
       </nav>
     </div>
   </header>
 
-  <main>
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="wrap">
-        <div>
-          <span class="eyebrow">NEW · FREE TO PLAY</span>
-          <h1 id="hero-title">Cozy <span class="gold">Shelf</span></h1>
-          <p class="lead">Drag treats and toys onto little wooden shelves, line up three of a kind, and watch your cozy shop come to life.</p>
-          <div class="ctas">
-            <a class="btn btn-play" href="/play/"><span class="tri" aria-hidden="true"></span>Play Cozy Shelf in Browser</a>
-            <span class="badge-soon" role="img" aria-label="Coming soon on Google Play">
-              <span class="play-tri" aria-hidden="true"></span>
-              <span><small>Coming soon on</small><strong>Google Play</strong></span>
-            </span>
+  <main id="main">
+    <!-- ── Full-width hero slider ── -->
+    <section class="hero-slider" id="games" aria-roledescription="carousel" aria-label="Featured games">
+      <div class="slides">
+        <article class="slide is-active" id="slide-1" aria-roledescription="slide" aria-label="1 of 3: Cozy Shelf">
+          <div class="wrap slide-grid">
+            <div class="slide-copy">
+              <span class="eyebrow">NEW · FREE WEB GAME</span>
+              <h1>Play <span class="gold">Cozy Shelf</span> Now!</h1>
+              <p class="lead">Drag treats and toys onto little wooden shelves, line up three of a kind, and watch your cozy shop come to life.</p>
+              <div class="ctas">
+                <a class="btn btn-play btn-xl" href="/play/"><span class="tri" aria-hidden="true"></span>Play Now</a>
+                <span class="badge-soon" role="img" aria-label="Google Play: coming soon">
+                  <span class="play-tri" aria-hidden="true"></span>
+                  <span><small>Google Play</small><strong>Coming Soon</strong></span>
+                </span>
+              </div>
+              <p class="note">Runs on desktop and mobile browsers. No download, no account.</p>
+            </div>
+            <div class="slide-art">
+              <div class="halo" aria-hidden="true"></div>
+              <img class="shop" src="/img/cozy-shop.png" alt="The Cozy Shelf storefront with its red-and-gold sign" width="440" height="440">
+              <img class="zoodi" src="/img/zoodi.jpg" alt="Zoodi, the Zoodle Studio mascot, in a cat hood and pink scarf" width="150" height="150">
+            </div>
           </div>
-          <p class="note">Works on desktop and mobile browsers. No download, no account.</p>
+        </article>
+
+        <article class="slide" id="slide-2" aria-roledescription="slide" aria-label="2 of 3: Sweet Bakery" aria-hidden="true">
+          <div class="wrap slide-grid">
+            <div class="slide-copy">
+              <span class="eyebrow">UNLOCKS AT LV.15</span>
+              <h2 class="slide-title">Bake Up the <span class="gold">Sweet Bakery</span></h2>
+              <p class="lead">Reach Level 15 and your store becomes a pastel bakery full of cupcakes, cookies and warm, sweet treats to sort.</p>
+              <div class="ctas">
+                <a class="btn btn-play btn-xl" href="/play/" tabindex="-1"><span class="tri" aria-hidden="true"></span>Play Now</a>
+              </div>
+              <p class="note">A new storefront theme for your plaza: yours to keep.</p>
+            </div>
+            <div class="slide-art">
+              <div class="halo" aria-hidden="true"></div>
+              <img class="shop" src="/img/storefront-bakery.png" alt="The Sweet Bakery storefront theme" width="440" height="440" loading="lazy">
+              <span class="lv-tag" aria-hidden="true">Lv.15</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="slide" id="slide-3" aria-roledescription="slide" aria-label="3 of 3: Toy Shop" aria-hidden="true">
+          <div class="wrap slide-grid">
+            <div class="slide-copy">
+              <span class="eyebrow">UNLOCKS AT LV.30</span>
+              <h2 class="slide-title">Open the <span class="gold">Toy Shop</span></h2>
+              <p class="lead">Keep sorting to Level 30 and unlock a bright toy shop stocked with rubber ducks, blocks and playful surprises.</p>
+              <div class="ctas">
+                <a class="btn btn-play btn-xl" href="/play/" tabindex="-1"><span class="tri" aria-hidden="true"></span>Play Now</a>
+              </div>
+              <p class="note">Keep going past it to reach the golden Grand Emporium.</p>
+            </div>
+            <div class="slide-art">
+              <div class="halo" aria-hidden="true"></div>
+              <img class="shop" src="/img/storefront-toyshop.png" alt="The Toy Shop storefront theme" width="440" height="440" loading="lazy">
+              <span class="lv-tag" aria-hidden="true">Lv.30</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="dots" role="group" aria-label="Choose a slide">
+        <button type="button" class="dot is-active" aria-controls="slide-1" aria-current="true" aria-label="Slide 1: Cozy Shelf">1</button>
+        <button type="button" class="dot" aria-controls="slide-2" aria-label="Slide 2: Sweet Bakery">2</button>
+        <button type="button" class="dot" aria-controls="slide-3" aria-label="Slide 3: Toy Shop">3</button>
+      </div>
+    </section>
+
+    <!-- ── We Are Zoodle Studio ── -->
+    <section class="story" id="our-story" aria-labelledby="story-title">
+      <div class="wrap story-grid">
+        <div class="story-art">
+          <img src="/img/zoodi.jpg" alt="Zoodi, the Zoodle Studio mascot" width="320" height="320" loading="lazy">
+          <img class="float f1" src="/img/item-cupcake.png" alt="" width="72" height="72" loading="lazy">
+          <img class="float f2" src="/img/item-duck.png" alt="" width="72" height="72" loading="lazy">
         </div>
-        <div class="hero-art">
-          <div class="halo" aria-hidden="true"></div>
-          <img class="shop" src="/img/cozy-shop.png" alt="The Cozy Shelf storefront with its red-and-gold sign" width="440" height="440">
-          <img class="zoodi" src="/img/zoodi.jpg" alt="Zoodi, the Zoodle Studio mascot, in a cat hood and pink scarf" width="150" height="150">
+        <div class="story-copy">
+          <span class="kicker">OUR STORY</span>
+          <h2 id="story-title">We Are Zoodle Studio</h2>
+          <p>Zoodle Studio is a small, independent game studio that makes cozy games: easy to pick up, gentle on the mind and fun to come back to every day.</p>
+          <p>Our mascot Zoodi keeps us honest. Every level, sound and sparkle should make you smile, never stress you out. Cozy Shelf is our first title, built to play right in your browser today and on Google Play soon.</p>
+          <a class="btn btn-royal" href="/play/">Meet Zoodi in Cozy Shelf</a>
         </div>
       </div>
     </section>
 
-    <section id="features" aria-labelledby="features-title">
+    <section class="purpose" aria-label="Our purpose">
       <div class="wrap">
-        <h2 class="section-title" id="features-title">Tidy, match, relax</h2>
-        <p class="section-sub">Short, satisfying puzzle levels with soft sounds, gentle haptics and a shop that grows with you.</p>
-        <div class="features">
-          <article class="card">
-            <img class="icon" src="/img/item-cupcake.png" alt="" width="64" height="64">
-            <h3>Triple-match sorting</h3>
-            <p>Drag items between 2.5D shelves. Three of a kind on one shelf clear with a happy chime.</p>
-          </article>
-          <article class="card">
-            <img class="icon" src="/img/booster-wand.png" alt="" width="64" height="64">
-            <h3>Handy boosters</h3>
-            <p>Hammer, Shuffle, Magic Wand and Freeze help you out of a tight spot.</p>
-          </article>
-          <article class="card">
-            <img class="icon" src="/img/stat-target.png" alt="" width="64" height="64">
-            <h3>Daily &amp; weekly quests</h3>
-            <p>Fresh goals every day and week, with coins, boosters and an all-clear bonus.</p>
-          </article>
-          <article class="card">
-            <img class="icon" src="/img/stat-album.png" alt="" width="64" height="64">
-            <h3>Collect card albums</h3>
-            <p>Every win drops a new item card. Fill the Pantry, Bakery and Toy Box albums.</p>
-          </article>
-          <article class="card">
-            <img class="icon" src="/img/nav-trophy.png" alt="" width="64" height="64">
-            <h3>Trophy league</h3>
-            <p>Earn stars, climb from Bronze to Cozy Master, and open the weekly reward chest.</p>
-          </article>
-          <article class="card">
-            <img class="icon" src="/img/star-chest.png" alt="" width="64" height="64">
-            <h3>Chests &amp; daily gifts</h3>
-            <p>Star chests, a golden piggy bank and a free gift every day keep the rewards coming.</p>
-          </article>
-        </div>
+        <p class="purpose-kicker">Our purpose…</p>
+        <p class="purpose-line">“bring cozy joy to every screen”</p>
       </div>
     </section>
 
-    <section id="shops" class="shops" aria-labelledby="shops-title">
+    <!-- ── What's New & How to Play ── -->
+    <section class="news" id="web-games" aria-labelledby="news-title">
       <div class="wrap">
-        <h2 class="section-title" id="shops-title">Decorate your storefront</h2>
-        <p class="section-sub">Unlock new shop themes as you play and make the plaza your own.</p>
-        <div class="shop-row">
-          <figure><img src="/img/storefront.png" alt="The classic Cozy Shelf storefront" width="220" height="220" loading="lazy"><figcaption>Cozy Shelf</figcaption></figure>
-          <figure><img src="/img/storefront-bakery.png" alt="The Sweet Bakery storefront theme" width="220" height="220" loading="lazy"><figcaption>Sweet Bakery</figcaption></figure>
-          <figure><img src="/img/storefront-toyshop.png" alt="The Toy Shop storefront theme" width="220" height="220" loading="lazy"><figcaption>Toy Shop</figcaption></figure>
+        <h2 class="section-title" id="news-title">What’s New &amp; How to Play</h2>
+        <p class="section-sub">Fresh from the studio: the latest updates to our web games.</p>
+        <div class="news-grid">
+          <article class="news-card">
+            <div class="news-media media-blue"><img src="/img/cozy-shop.png" alt="" width="180" height="180" loading="lazy"></div>
+            <div class="news-body">
+              <span class="tag">Launch</span>
+              <h3>Cozy Shelf Web Edition Live</h3>
+              <p>The full game now plays in any modern browser, on desktop and mobile. It fills your whole screen and works with mouse drag or touch.</p>
+              <a class="more" href="/play/">Play now →</a>
+            </div>
+          </article>
+          <article class="news-card">
+            <div class="news-media media-honey"><img src="/img/storefront-bakery.png" alt="" width="180" height="180" loading="lazy"></div>
+            <div class="news-body">
+              <span class="tag">New worlds</span>
+              <h3>Sweet Bakery &amp; Toy Shop Worlds</h3>
+              <p>Two new storefronts to unlock as you climb: the Sweet Bakery at Level 15 and the Toy Shop at Level 30, each with its own look on the plaza.</p>
+              <a class="more" href="#games">See the shops →</a>
+            </div>
+          </article>
+          <article class="news-card">
+            <div class="news-media media-mint"><img src="/img/stat-target.png" alt="" width="140" height="140" loading="lazy"></div>
+            <div class="news-body">
+              <span class="tag">Update</span>
+              <h3>Daily &amp; Weekly Quests Update</h3>
+              <p>New daily and weekly goals pay out coins and boosters, with an all-clear bonus when you finish every quest in the set.</p>
+              <a class="more" href="#how-to-play">How to play →</a>
+            </div>
+          </article>
         </div>
-      </div>
-    </section>
 
-    <section class="cta-band" aria-labelledby="cta-title">
-      <div class="wrap">
-        <h2 id="cta-title">Ready to tidy up?</h2>
-        <p>Cozy Shelf runs right here in your browser. Your progress is saved on your device.</p>
-        <div class="ctas">
-          <a class="btn btn-play" href="/play/"><span class="tri" aria-hidden="true"></span>Play Cozy Shelf in Browser</a>
-          <span class="badge-soon" role="img" aria-label="Coming soon on Google Play">
-            <span class="play-tri" aria-hidden="true"></span>
-            <span><small>Coming soon on</small><strong>Google Play</strong></span>
-          </span>
-        </div>
-      </div>
-    </section>
+        <article class="guide" id="how-to-play" aria-labelledby="guide-title">
+          <h2 id="guide-title">How to Play &amp; Pro Sorting Tips</h2>
+          <p>Cozy Shelf is a relaxing triple-match sorting puzzle. Each level fills a wooden cabinet with treats and toys spread across little shelves. Your goal is simple: <strong>gather three identical items on the same shelf</strong> to clear them, and keep going until every shelf is empty before the timer runs out.</p>
 
-    <section id="studio" aria-labelledby="studio-title">
-      <div class="wrap studio">
-        <img src="/img/zoodi.jpg" alt="Zoodi, the Zoodle Studio mascot" width="160" height="160" loading="lazy">
-        <div>
-          <h2 id="studio-title">Made by Zoodle Studio</h2>
-          <p>Zoodle Studio makes small, cozy games that are easy to pick up and kind to unwind with. Cozy Shelf is our first title.</p>
-          <p>Questions or feedback? Write to us at <a href="mailto:zoodleestudio@gmail.com">zoodleestudio@gmail.com</a>.</p>
-        </div>
+          <h3>The basics</h3>
+          <ol>
+            <li><strong>Drag to move.</strong> Press on any front-row item and drag it to an open spot on another shelf. On desktop use the mouse; on phones use your finger.</li>
+            <li><strong>Match three.</strong> When three of the same item line up on one shelf, they pop with a chime and earn you stars.</li>
+            <li><strong>Reveal the back row.</strong> Some shelves hide items behind the front row. Clear all three front items and the back row slides forward.</li>
+            <li><strong>Beat the clock.</strong> Every level has a timer. Clear the cabinet in time to win coins and a step toward the next shop.</li>
+          </ol>
+
+          <h3>Pro sorting tips</h3>
+          <ul>
+            <li><strong>Scan before you drag.</strong> Take two seconds to spot which item appears most often. Building toward the common items first opens space fastest.</li>
+            <li><strong>Keep one shelf free.</strong> A nearly empty shelf works like a parking spot for awkward items and saves you when the board gets crowded.</li>
+            <li><strong>Chain matches for combos.</strong> Clearing sets quickly one after another builds a combo meter that pays out bonus coins and stars.</li>
+            <li><strong>Plan for the back row.</strong> Before clearing a shelf, think about what will slide forward. A clear can set up your next match.</li>
+            <li><strong>Save boosters for tight spots.</strong> The Hammer smashes a set of three, Shuffle mixes the board, the Wand lends a helping hand, and Freeze stops the timer. They unlock at Levels 1, 4, 6 and 9.</li>
+            <li><strong>Chains and locks.</strong> Some compartments start chained shut. Tap one to see how to open it, and keep sorting the open shelves in the meantime.</li>
+          </ul>
+
+          <h3>Playing on desktop</h3>
+          <p>The web edition fills your whole browser window. Click and hold an item, drag it toward a shelf and let go. You don’t need pixel-perfect aim, because items snap to the nearest open slot. Your progress saves automatically on this device, so you can close the tab and pick up right where you left off.</p>
+
+          <h3>Grow your shop</h3>
+          <p>Every win adds coins, stars and a new collectible card. Fill the Pantry, Bakery and Toy Box albums, open the weekly star chest, claim your free daily gift, and watch your storefront change from the Cozy Shelf to the Sweet Bakery, the Toy Shop and, finally, the golden Grand Emporium.</p>
+          <p class="guide-cta"><a class="btn btn-play" href="/play/"><span class="tri" aria-hidden="true"></span>Start Sorting</a></p>
+        </article>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap">
-      <span>© <span id="year">2026</span> Zoodle Studio</span>
-      <nav aria-label="Legal">
-        <a href="/play/">Play</a>
+  <!-- ── Dark studio footer ── -->
+  <footer class="site-footer site-footer--full" id="support">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="Zoodle Studio home">
+          <img src="/img/zoodi.jpg" alt="" width="40" height="40">
+          <span>Zoodle <b>Studio</b></span>
+        </a>
+        <p>Cozy casual games made with love. Our purpose: bring cozy joy to every screen.</p>
+      </div>
+      <nav aria-label="Games">
+        <h3>Games</h3>
+        <a href="/play/">Cozy Shelf (Web)</a>
+        <a href="#games">Featured Shops</a>
+        <a href="#how-to-play">How to Play</a>
+      </nav>
+      <nav aria-label="Studio">
+        <h3>Studio</h3>
+        <a href="#our-story">Our Story</a>
+        <a href="#web-games">What’s New</a>
+      </nav>
+      <nav aria-label="Support">
+        <h3>Support</h3>
+        <a href="mailto:zoodleestudio@gmail.com">zoodleestudio@gmail.com</a>
         <a href="/privacy.html">Privacy Policy</a>
         <a href="/terms.html">Terms of Service</a>
-        <a href="mailto:zoodleestudio@gmail.com">Contact</a>
       </nav>
     </div>
+    <div class="wrap footer-base">
+      <span>© <span id="year">2026</span> Zoodle Studio. All rights reserved.</span>
+      <span>Google Play is a trademark of Google LLC.</span>
+    </div>
   </footer>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+
+  <script>
+  (function () {
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile menu
+    var toggle = document.querySelector('.nav-toggle');
+    var nav = document.getElementById('main-nav');
+    toggle.addEventListener('click', function () {
+      var open = nav.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    });
+    nav.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') { nav.classList.remove('is-open'); toggle.setAttribute('aria-expanded', 'false'); }
+    });
+
+    // Hero slider: dots 1 / 2 / 3, auto-advance (paused on hover, focus, hidden tab or reduced motion)
+    var slider = document.querySelector('.hero-slider');
+    var slides = slider.querySelectorAll('.slide');
+    var dots = slider.querySelectorAll('.dot');
+    var current = 0, timer = null;
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function show(i) {
+      current = (i + slides.length) % slides.length;
+      slides.forEach(function (s, n) {
+        var on = n === current;
+        s.classList.toggle('is-active', on);
+        s.setAttribute('aria-hidden', String(!on));
+        s.querySelectorAll('a').forEach(function (a) { a.tabIndex = on ? 0 : -1; });
+      });
+      dots.forEach(function (d, n) {
+        d.classList.toggle('is-active', n === current);
+        if (n === current) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+      });
+    }
+    function stop() { clearInterval(timer); timer = null; }
+    function start() { if (still || timer) return; timer = setInterval(function () { show(current + 1); }, 6000); }
+    dots.forEach(function (d, n) { d.addEventListener('click', function () { show(n); stop(); start(); }); });
+    slider.addEventListener('mouseenter', stop);
+    slider.addEventListener('mouseleave', start);
+    slider.addEventListener('focusin', stop);
+    slider.addEventListener('focusout', start);
+    slider.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { show(current + 1); dots[current].focus(); }
+      if (e.key === 'ArrowLeft') { show(current - 1); dots[current].focus(); }
+    });
+    document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
+    start();
+  })();
+  </script>
 </body>
 </html>
