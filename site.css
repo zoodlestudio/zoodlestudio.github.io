@@ -304,6 +304,56 @@ section { padding-block: 80px; }
 .faq-answer p { margin: 0; color: #4A3826; font-size: 1.05rem; }
 @media (prefers-reduced-motion: reduce) { .faq-item summary::after { transition: none; } }
 
+/* ── Strategy guides (hub, articles, homepage preview) ── */
+.guides-preview { background: var(--cream); }
+.news-media.media-shot { height: 220px; overflow: hidden; align-items: start; padding-top: 18px; background: linear-gradient(135deg, #FFE7A3, #FFD9E6); }
+.news-media.media-shot img { width: 150px; height: auto; max-height: none; aspect-ratio: 9 / 16; border-radius: 18px; border: 5px solid #1B1F33; filter: none; box-shadow: 0 12px 24px rgba(107, 58, 30, 0.25); }
+.news-body h2, .news-body h3 { margin: 12px 0 8px; font-size: 1.3rem; line-height: 1.2; color: var(--cocoa); }
+.news-body h2 a, .news-body h3 a { color: inherit; text-decoration: none; }
+.news-body h2 a:hover, .news-body h3 a:hover { color: var(--royal-bright); }
+.guides-hero {
+  position: relative; padding-block: 44px 56px; color: #fff; text-align: center;
+  background: radial-gradient(circle at 80% 30%, rgba(250, 204, 21, 0.22), transparent 40%), linear-gradient(135deg, var(--royal) 0%, var(--royal-bright) 100%);
+}
+.guides-hero h1 { max-width: 22ch; margin: 16px auto 12px; font-size: clamp(2rem, 5vw, 3.3rem); line-height: 1.08; text-shadow: 0 4px 0 var(--royal-ink); }
+.guides-hero .lead { margin: 0 auto 26px; max-width: 52ch; font-size: 1.15rem; color: #DCE6FF; }
+.guides-hero .ctas { display: flex; justify-content: center; }
+.crumbs { margin-bottom: 18px; font-size: 0.95rem; color: #B8C7F5; }
+.crumbs a { color: #fff; }
+.byline { margin: 0; color: #B8C7F5; font-size: 0.98rem; }
+.guides-body { padding-block: 56px 72px; background: linear-gradient(180deg, var(--honey), var(--cream) 30%); }
+.guide.article { margin-top: 0; }
+.guide .lede { font-size: 1.15rem; color: var(--cocoa); }
+.guide h2 { margin-top: 34px; }
+.guide h2:first-of-type { margin-top: 28px; }
+.guide a { color: var(--royal-bright); font-weight: 600; }
+.guide a.btn { color: #fff; }
+.article-shot { float: right; width: 200px; margin: 4px 0 18px 28px; text-align: center; }
+.article-shot .phone { padding: 16px 7px 7px; border-radius: 30px; }
+.article-shot .phone::before { top: 5px; width: 44px; height: 5px; margin-left: -22px; }
+.article-shot .phone img { border-radius: 23px; }
+.article-shot figcaption { margin-top: 10px; font-size: 0.9rem; line-height: 1.35; color: var(--cocoa-soft); }
+.guide h2 { clear: none; }
+.guide-cta { clear: both; }
+.more-guides { max-width: 860px; margin: 28px auto 0; padding: 24px 28px; border-radius: var(--radius); background: #fff; border: 3px solid var(--line); }
+.more-guides h2 { margin: 0 0 10px; font-size: 1.25rem; color: var(--wood); }
+.more-guides ul { margin: 0 0 12px; padding-left: 20px; }
+.more-guides li { margin-bottom: 6px; }
+.more-guides a { color: var(--royal-bright); font-weight: 600; }
+.hub-note { margin-top: 40px; }
+.hub-note h2, .guide.article > .lede:first-child { margin-top: 0; }
+.nav a { white-space: nowrap; }
+/* Between the hamburger breakpoint and full desktop width, tighten the links so the bar stays one line. */
+@media (min-width: 861px) and (max-width: 1120px) {
+  .nav { gap: 0; }
+  .nav a { padding: 8px 7px; font-size: 0.95rem; }
+  .nav a.pill { margin-left: 4px; padding: 9px 16px; }
+  .brand { font-size: 1.05rem; letter-spacing: 0.8px; }
+}
+@media (max-width: 620px) {
+  .article-shot { float: none; margin: 8px auto 22px; }
+}
+
 /* ── Footer (legal pages get the compact version) ── */
 .site-footer { background: var(--night); color: #94A3B8; padding-block: 34px; font-size: 0.95rem; }
 .site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center; }
