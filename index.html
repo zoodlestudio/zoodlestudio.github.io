@@ -31,6 +31,8 @@
   <meta name="twitter:image" content="https://zoodle.studio/img/og-card.jpg">
   <meta name="twitter:image:alt" content="Cozy Shelf: a cozy shop with wooden shelves of treats and toys to sort">
   <link rel="preload" href="/fonts/Fredoka-700Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="/fonts/Fredoka-500Medium.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="/img/cozy-shop.webp" as="image" type="image/webp" fetchpriority="high">
   <link rel="stylesheet" href="/site.css">
   <script type="application/ld+json">
 {
@@ -164,7 +166,7 @@
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="/" aria-label="Zoodle Studio home">
-        <img src="/img/zoodi.jpg" alt="" width="40" height="40">
+        <img src="/img/zoodi.jpg" alt="" width="40" height="40" decoding="async">
         <span>Zoodle <b>Studio</b></span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
@@ -202,8 +204,14 @@
             </div>
             <div class="slide-art">
               <div class="halo" aria-hidden="true"></div>
-              <img class="shop" src="/img/cozy-shop.png" alt="The Cozy Shelf storefront with its red-and-gold sign" width="440" height="440">
-              <img class="app-badge" src="/img/cozy-shelf-icon.png" alt="The Cozy Shelf app icon" width="112" height="112">
+              <picture>
+                <source srcset="/img/cozy-shop.webp" type="image/webp">
+                <img class="shop" src="/img/cozy-shop.png" alt="The Cozy Shelf storefront with its red-and-gold sign" width="440" height="440" fetchpriority="high">
+              </picture>
+              <picture>
+                <source srcset="/img/cozy-shelf-icon.webp" type="image/webp">
+                <img class="app-badge" src="/img/cozy-shelf-icon.png" alt="The Cozy Shelf app icon" width="112" height="112" decoding="async">
+              </picture>
             </div>
           </div>
         </article>
@@ -221,7 +229,7 @@
             </div>
             <div class="slide-art">
               <div class="halo" aria-hidden="true"></div>
-              <img class="shop" src="/img/storefront-bakery.png" alt="The Sweet Bakery storefront theme" width="440" height="440" loading="lazy">
+              <img class="shop" src="/img/storefront-bakery.png" alt="The Sweet Bakery storefront theme" width="440" height="440" loading="lazy" decoding="async">
               <span class="lv-tag" aria-hidden="true">Lv.15</span>
             </div>
           </div>
@@ -240,7 +248,7 @@
             </div>
             <div class="slide-art">
               <div class="halo" aria-hidden="true"></div>
-              <img class="shop" src="/img/storefront-toyshop.png" alt="The Toy Shop storefront theme" width="440" height="440" loading="lazy">
+              <img class="shop" src="/img/storefront-toyshop.png" alt="The Toy Shop storefront theme" width="440" height="440" loading="lazy" decoding="async">
               <span class="lv-tag" aria-hidden="true">Lv.30</span>
             </div>
           </div>
