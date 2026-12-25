@@ -1,12 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://zoodle.studio/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://zoodle.studio/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://zoodle.studio/play/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://zoodle.studio/guides/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://zoodle.studio/guides/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://zoodle.studio/guides/shelf-sorting-strategies.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://zoodle.studio/guides/boosters-and-blockers-guide.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://zoodle.studio/guides/unlocking-cozy-shops.html</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://zoodle.studio/about.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://zoodle.studio/guides/timed-levels-guide.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://zoodle.studio/guides/booster-tier-list.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://zoodle.studio/guides/behind-the-scenes.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://zoodle.studio/contact.html</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://zoodle.studio/privacy.html</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://zoodle.studio/terms.html</loc><lastmod>2026-12-23</lastmod></url>
 </urlset>

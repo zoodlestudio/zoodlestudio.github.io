@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How We Built Cozy Shelf: Behind the Scenes at Zoodle Studio | Zoodle Studio</title>
+  <meta name="description" content="Behind the scenes of Cozy Shelf: one codebase for web and Android, 3D-modelled items, music made in code, solver-checked levels and playtest tuning.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://zoodle.studio/guides/behind-the-scenes.html">
+  <meta name="theme-color" content="#243B94">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/icon-32.png">
+  <link rel="apple-touch-icon" href="/img/icon-180.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Zoodle Studio">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="How We Built Cozy Shelf: Behind the Scenes at Zoodle Studio | Zoodle Studio">
+  <meta property="og:description" content="Behind the scenes of Cozy Shelf: one codebase for web and Android, 3D-modelled items, music made in code, solver-checked levels and playtest tuning.">
+  <meta property="og:url" content="https://zoodle.studio/guides/behind-the-scenes.html">
+  <meta property="og:image" content="https://zoodle.studio/img/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Cozy Shelf: a cozy shop with wooden shelves of treats and toys to sort">
+  <meta property="article:published_time" content="2026-12-25">
+  <meta property="article:author" content="Zoodle Studio">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How We Built Cozy Shelf: Behind the Scenes at Zoodle Studio | Zoodle Studio">
+  <meta name="twitter:description" content="Behind the scenes of Cozy Shelf: one codebase for web and Android, 3D-modelled items, music made in code, solver-checked levels and playtest tuning.">
+  <meta name="twitter:image" content="https://zoodle.studio/img/og-card.jpg">
+  <link rel="preload" href="/fonts/Fredoka-700Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="/fonts/Fredoka-500Medium.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://zoodle.studio/guides/behind-the-scenes.html#article",
+      "headline": "How We Built Cozy Shelf: Behind the Scenes at Zoodle Studio",
+      "description": "Behind the scenes of Cozy Shelf: one codebase for web and Android, 3D-modelled items, music made in code, solver-checked levels and playtest tuning.",
+      "image": [
+        "https://zoodle.studio/img/og-card.jpg",
+        "https://zoodle.studio/img/screens/07-toy-shop-home.jpg"
+      ],
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "inLanguage": "en",
+      "mainEntityOfPage": "https://zoodle.studio/guides/behind-the-scenes.html",
+      "author": {
+        "@type": "Organization",
+        "@id": "https://zoodle.studio/#organization",
+        "name": "Zoodle Studio",
+        "url": "https://zoodle.studio/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://zoodle.studio/img/icon-512.png",
+          "width": 512,
+          "height": 512
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://zoodle.studio/#organization",
+        "name": "Zoodle Studio",
+        "url": "https://zoodle.studio/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://zoodle.studio/img/icon-512.png",
+          "width": 512,
+          "height": 512
+        }
+      },
+      "about": {
+        "@type": "VideoGame",
+        "name": "Cozy Shelf",
+        "url": "https://zoodle.studio/play/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://zoodle.studio/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://zoodle.studio/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How We Built Cozy Shelf",
+          "item": "https://zoodle.studio/guides/behind-the-scenes.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6068214490919742"
+       crossorigin="anonymous"></script>
+</head>
+<body class="home guides-page">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Zoodle Studio home">
+        <img src="/img/zoodi.jpg" alt="" width="40" height="40" decoding="async">
+        <span>Zoodle <b>Studio</b></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav" id="main-nav" aria-label="Main">
+        <a href="/#games">Games</a>
+        <a href="/#web-games">Web Games</a>
+        <a href="/#our-story">Our Story</a>
+        <a href="/#how-to-play">How to Play</a>
+        <a href="/guides/" aria-current="page">Guides</a>
+        <a href="/#support">Support</a>
+        <a class="pill" href="/play/">Play Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="guides-hero" aria-labelledby="page-title">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/guides/">Guides</a> <span aria-hidden="true">›</span> <span aria-current="page">How We Built Cozy Shelf</span></nav>
+        <span class="eyebrow">Studio guide</span>
+        <h1 id="page-title">How We Built Cozy Shelf: Behind the Scenes at Zoodle Studio</h1>
+        <p class="byline">By Zoodle Studio · <time datetime="2026-12-25">December 25, 2026</time></p>
+      </div>
+    </section>
+    <section class="guides-body">
+      <div class="wrap">
+      <article class="guide article">
+        <p class="lede">Cozy Shelf is the first game from Zoodle Studio, the small indie studio founded by Muhammad Haris Khan. We wanted a puzzle that feels like tidying a little shop on a slow afternoon: calm, colourful and satisfying. Here is a look at how it came together, and the decisions that shaped it.</p>
+
+        <figure class="article-shot">
+          <div class="phone">
+            <picture>
+              <source srcset="/img/screens/07-toy-shop-home.webp" type="image/webp">
+              <img src="/img/screens/07-toy-shop-home.jpg" alt="The Cozy Shelf home screen showing the Toy Shop storefront" width="270" height="480" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <figcaption>The Toy Shop storefront, one of the shop upgrades players unlock.</figcaption>
+        </figure>
+        <h2>One game, two homes</h2>
+        <p>Cozy Shelf is written in TypeScript with React Native and Expo. The same code runs as an Android app and, through React Native for Web, as the <a href="/play/">free browser version</a> on this site. That means one set of levels, one set of rules and one set of fixes, so web players and Android players always get the same game.</p>
+        <p>Phones get a full-screen portrait layout. Wide desktop windows get a landscape “arcade stage” with the shelves in the middle and the HUD and boosters beside them. Both layouts share the same structure underneath, so you can resize your browser window mid-level and the game simply restyles itself without losing your progress.</p>
+
+        <h2>Items that look 3D but load fast</h2>
+        <p>Every treat, toy, booster and coin started life as a 3D model. Running full 3D on every phone would drain batteries and slow older devices, so we render those models into lightweight images. The shelves get the depth and soft lighting of 3D, with the speed of 2D. That is why we call the look 2.5D.</p>
+
+        <h2>Music made from code</h2>
+        <p>Cozy Shelf’s music and sound effects come from a tiny synthesizer we wrote in TypeScript. On first launch it builds marimba, music box and bell tones into real audio files on your device. Recorded copies are bundled as a backup, so the sound keeps working even if something goes wrong. Every sound call is also wrapped so audio can never crash the game.</p>
+
+        <h2>Every level is checked by a solver</h2>
+        <p>Levels are generated, not hand-placed, so we built in a promise: no impossible boards. Every item type appears in exact multiples of three, and before a board reaches you, a solver plays through it several times using the same rules you do. If it can’t clear the board, the board is thrown away and a new one is made. Blockers follow strict rules too: ice never covers more than one item per compartment or more than two of any type, so a frosted set can always be finished where it stands.</p>
+
+        <h2>Listening to playtesters</h2>
+        <p>Our first timers were too tight. Playtesters enjoyed the sorting but felt rushed, which is the opposite of cozy. So every level got more time: 35 extra seconds on Levels 1 to 10 and 30 extra seconds after that, without making the boards any easier. Players also told us the first moments needed to feel effortless, so Level 1 now starts with a guided first match that takes a single move, and the tutorial can be replayed any time from the pause menu.</p>
+
+        <h2>Cozy means respectful</h2>
+        <p>Cozy Shelf has no accounts and saves your progress on your own device. The Android app doesn’t ask for your camera, location, contacts or photos; the only extra permission we request ourselves is vibration, for gentle haptic taps when items land. You can read the details in our <a href="/privacy.html">Privacy Policy</a>.</p>
+
+        <h2>What’s next</h2>
+        <p>The Android version is in closed testing, and we are polishing it with feedback from our beta testers before it launches on Google Play. If you would like to help, <a href="/contact.html">get in touch</a> and we’ll add you to the tester list. In the meantime, the full game is waiting in your browser.</p>
+        <p>Curious how the systems play out in practice? Start with our <a href="/guides/shelf-sorting-strategies.html">shelf-sorting strategies</a>, or <a href="/play/">play Cozy Shelf now</a>.</p>
+        <p class="guide-cta"><a class="btn btn-play" href="/play/"><span class="tri" aria-hidden="true"></span>Play Cozy Shelf Now</a></p>
+      </article>
+      <aside class="more-guides" aria-label="More guides">
+        <h2>More Cozy Shelf guides</h2>
+        <ul><li><a href="/guides/shelf-sorting-strategies.html">7 Smart Shelf-Sorting Strategies to Beat Dense Levels in Cozy Shelf</a></li><li><a href="/guides/boosters-and-blockers-guide.html">Complete Guide to Boosters, Frosted Ice &amp; Chained Shelves</a></li><li><a href="/guides/unlocking-cozy-shops.html">How to Unlock Sweet Bakery &amp; Playful Toy Shop + Maximize Daily Quests</a></li><li><a href="/guides/timed-levels-guide.html">How to Beat Timed 3D Shelf Sorting Levels Without Using Boosters</a></li><li><a href="/guides/booster-tier-list.html">Cozy Shelf Booster Tier List: When to Use Hammer, Shuffle, Magic Wand &amp; Freeze Time</a></li></ul>
+        <a class="more" href="/guides/">All strategy guides →</a>
+      </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer site-footer--full" id="support">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="Zoodle Studio home">
+          <img src="/img/zoodi.jpg" alt="" width="40" height="40" loading="lazy" decoding="async">
+          <span>Zoodle <b>Studio</b></span>
+        </a>
+        <p>Cozy casual games made with love. Our purpose: bring cozy joy to every screen.</p>
+      </div>
+      <nav aria-label="Games">
+        <h3>Games</h3>
+        <a href="/play/">Cozy Shelf (Web)</a>
+        <a href="/#how-to-play">How to Play</a>
+        <a href="/guides/">Strategy Guides</a>
+      </nav>
+      <nav aria-label="Studio">
+        <h3>Studio</h3>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/#our-story">Our Story</a>
+        <a href="/#web-games">What’s New</a>
+      </nav>
+      <nav aria-label="Support">
+        <h3>Support</h3>
+        <a href="mailto:zoodleestudio@gmail.com">zoodleestudio@gmail.com</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </nav>
+    </div>
+    <div class="wrap footer-social" aria-label="Follow and share">
+      <a class="ig-pill" href="https://www.instagram.com/hariskhan130/" target="_blank" rel="noopener" aria-label="Creator on Instagram: @hariskhan130"><svg class="ig-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg><span>@hariskhan130</span></a>
+      <a class="ig-pill" href="https://www.instagram.com/Zooodlestudio/" target="_blank" rel="noopener" aria-label="Zoodle Studio on Instagram: @Zooodlestudio"><svg class="ig-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg><span>@Zooodlestudio</span></a>
+      <div class="cz-pills"><button class="cz-pill" type="button" data-cozy="rate">⭐ Rate Us</button><button class="cz-pill" type="button" data-cozy="share">🔗 Share Us</button></div>
+    </div>
+    <div class="wrap footer-base">
+      <span>© <span id="year">2026</span> Zoodle Studio. All rights reserved.</span>
+      <span>Google Play is a trademark of Google LLC.</span>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    document.getElementById('year').textContent = new Date().getFullYear();
+    var toggle = document.querySelector('.nav-toggle');
+    var nav = document.getElementById('main-nav');
+    toggle.addEventListener('click', function () {
+      var open = nav.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    });
+  })();
+  </script>
+  <script src="/js/cozy-share.js" defer></script>
+</body>
+</html>

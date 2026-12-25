@@ -415,7 +415,7 @@ section { padding-block: 80px; }
 
   .slide-grid { grid-template-columns: 1fr; gap: 20px; text-align: center; min-height: 0; padding-block: 32px 120px; }
   .slide .lead { margin-inline: auto; }
-  .slide .ctas { justify-content: center; }
+  .slide .ctas, .slide .cz-pills { justify-content: center; }
   .slide-art { order: -1; }
   .slide-art .shop { width: min(300px, 76%); }
   .slide-art .app-badge { left: 8%; }
@@ -431,4 +431,42 @@ section { padding-block: 80px; }
   .site-footer--full .footer-grid { grid-template-columns: 1fr; }
   .btn-xl { padding: 18px 32px; font-size: 1.3rem; }
   .brand { font-size: 1.05rem; letter-spacing: 1px; }
+}
+
+/* ── Rate Us / Share Us pills (behaviour in /js/cozy-share.js) ── */
+.cz-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.cz-pill {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 9px 18px; border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.35); background: rgba(255, 255, 255, 0.1); color: #fff;
+  font: inherit; font-weight: 700; font-size: 1rem; line-height: 1; cursor: pointer;
+  transition: transform 0.15s, background 0.15s, border-color 0.15s;
+}
+.cz-pill:hover { transform: translateY(-2px); background: rgba(250, 204, 21, 0.18); border-color: var(--gold); }
+.cz-pill:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.slide .cz-pills { margin-top: 18px; }
+.slide .cz-pills .cz-label { font-size: 0.92rem; color: #B8C7F5; margin-right: 4px; }
+a.badge-soon { transition: transform 0.15s, border-color 0.15s; }
+a.badge-soon:hover { transform: translateY(-2px); border-color: var(--gold); }
+a.badge-soon:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.site-footer .cz-pill { color: #fff; }
+.site-footer .footer-social .cz-pills { margin-left: auto; }
+
+/* ── Contact page ── */
+.contact-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 28px; align-items: start; margin-bottom: 40px; }
+.contact-card h2 { margin-top: 0; }
+.contact-email { display: inline-block; margin: 4px 0 14px; font-size: 1.2rem; font-weight: 700; color: var(--royal); word-break: break-all; }
+.contact-form label { display: block; margin: 0 0 6px; font-weight: 700; color: var(--cocoa); }
+.contact-form .field { margin-bottom: 16px; }
+.contact-form input, .contact-form select, .contact-form textarea {
+  box-sizing: border-box; width: 100%; padding: 12px 14px; border: 2px solid #E6D3A8; border-radius: 14px;
+  background: #fff; color: var(--cocoa); font: inherit; font-size: 1rem;
+}
+.contact-form textarea { min-height: 150px; resize: vertical; }
+.contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus { outline: none; border-color: var(--royal); box-shadow: 0 0 0 3px rgba(36, 59, 148, 0.15); }
+.contact-form .form-note { margin: 12px 0 0; font-size: 0.92rem; color: var(--cocoa-soft); }
+.contact-form button.btn { border: 0; cursor: pointer; }
+.contact-faq { margin-top: 8px; }
+@media (max-width: 860px) {
+  .contact-grid { grid-template-columns: 1fr; }
+  .site-footer .footer-social .cz-pills { margin-left: 0; }
 }

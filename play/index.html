@@ -26,6 +26,18 @@
   <link rel="icon" href="/play/favicon.ico"/>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6068214490919742"
        crossorigin="anonymous"></script>
+  <style id="cz-playbar-css">
+      /* Rate / Share pills sit in the right end of the desktop "arcade" top bar (52px, drawn by the game at >=768px wide),
+         outside the game stage. Phones get no top bar (the game fills the screen), so the pills are hidden there. */
+      .cz-playbar { position: fixed; top: 0; right: 16px; z-index: 20; height: 52px; display: none; align-items: center; gap: 8px; }
+      .cz-playbar button { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border-radius: 999px;
+        border: 1.5px solid rgba(255,255,255,.35); background: rgba(255,255,255,.1); color: #fff; cursor: pointer;
+        font: 700 14px/1 'Fredoka', 'Segoe UI', system-ui, -apple-system, sans-serif; transition: background .15s, border-color .15s; }
+      .cz-playbar button:hover { background: rgba(250,204,21,.2); border-color: #FACC15; }
+      .cz-playbar button:focus-visible { outline: 3px solid #FACC15; outline-offset: 2px; }
+      @media (min-width: 768px) { .cz-playbar { display: flex; } }
+      @media (max-width: 1099px) { .cz-playbar .cz-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .cz-playbar button { width: 34px; padding: 0; justify-content: center; } }
+    </style>
 </head>
 
   <body>
@@ -33,6 +45,11 @@
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
+    <div class="cz-playbar" role="group" aria-label="Rate and share Cozy Shelf">
+      <button type="button" data-cozy="rate" title="Rate Cozy Shelf">⭐<span class="cz-t"> Rate Us</span></button>
+      <button type="button" data-cozy="share" data-share-url="https://zoodle.studio/play/" title="Share Cozy Shelf">🔗<span class="cz-t"> Share Us</span></button>
+    </div>
+    <script src="/js/cozy-share.js" defer></script>
   <script src="/play/_expo/static/js/web/index-b53fb8aec5884b07e5a6ed29c0e83e8f.js" defer></script>
 </body>
 </html>
