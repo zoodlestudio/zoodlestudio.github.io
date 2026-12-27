@@ -341,6 +341,19 @@ section { padding-block: 80px; }
 .more-guides li { margin-bottom: 6px; }
 .more-guides a { color: var(--royal-bright); font-weight: 600; }
 .hub-note { margin-top: 40px; }
+.news-grid--two { grid-template-columns: 1fr 1fr; }
+.author-box { display: flex; gap: 18px; align-items: flex-start; max-width: 860px; margin: 28px auto 0; padding: 24px 28px; border-radius: var(--radius); background: #fff; border: 3px solid var(--line); }
+.author-box img { flex: none; width: 72px; height: 72px; border-radius: 20px; }
+.author-box h2 { margin: 0 0 6px; font-size: 1.25rem; color: var(--wood); }
+.author-box p { margin: 0; color: #4A3826; }
+.author-box a { color: var(--royal-bright); font-weight: 600; }
+.table-scroll { clear: both; overflow-x: auto; margin: 18px 0; }
+.guide table { width: 100%; border-collapse: collapse; color: #4A3826; font-variant-numeric: tabular-nums; }
+.guide caption { margin-bottom: 8px; text-align: left; font-size: 0.92rem; color: var(--cocoa-soft); }
+.guide th, .guide td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--line); }
+.guide tbody th { white-space: nowrap; }
+@media (max-width: 720px) { .guide th, .guide td { padding: 8px 6px; font-size: 0.95rem; } }
+.guide thead th { background: var(--cream); color: var(--wood); }
 .hub-note h2, .guide.article > .lede:first-child { margin-top: 0; }
 .nav a { white-space: nowrap; }
 /* Between the hamburger breakpoint and full desktop width, tighten the links so the bar stays one line. */
@@ -470,3 +483,4 @@ a.badge-soon:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px
   .contact-grid { grid-template-columns: 1fr; }
   .site-footer .footer-social .cz-pills { margin-left: 0; }
 }
+@media (max-width: 720px) { .news-grid--two { grid-template-columns: 1fr; } }
