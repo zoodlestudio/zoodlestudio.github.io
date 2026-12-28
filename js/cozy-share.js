@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   var PLAY_URL = 'https://play.google.com/store/apps/details?id=com.zoodlestudio.cozyshelf';
-  var EMAIL = 'zoodleestudio@gmail.com';
+  var EMAIL = 'support@zoodle.studio';
   var SITE_URL = 'https://zoodle.studio';
   var FONT = "'CzFredoka', 'Fredoka', 'Fredoka Fallback', 'Segoe UI', system-ui, -apple-system, sans-serif";
 
