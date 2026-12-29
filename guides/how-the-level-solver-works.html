@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How Cozy Shelf’s Level Solver Rejects Impossible Boards | Zoodle Studio</title>
+  <meta name="description" content="How Cozy Shelf generates its shelves, why balanced boards can still deadlock, and how a solver throws out layouts it cannot clear before you play.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://zoodle.studio/guides/how-the-level-solver-works.html">
+  <meta name="theme-color" content="#243B94">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/icon-32.png">
+  <link rel="apple-touch-icon" href="/img/icon-180.png">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Zoodle Studio">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="How Cozy Shelf’s Level Solver Rejects Impossible Boards | Zoodle Studio">
+  <meta property="og:description" content="How Cozy Shelf generates its shelves, why balanced boards can still deadlock, and how a solver throws out layouts it cannot clear before you play.">
+  <meta property="og:url" content="https://zoodle.studio/guides/how-the-level-solver-works.html">
+  <meta property="og:image" content="https://zoodle.studio/img/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Cozy Shelf: a cozy shop with wooden shelves of treats and toys to sort">
+  <meta property="article:published_time" content="2026-12-29">
+  <meta property="article:modified_time" content="2026-12-29">
+  <meta property="article:author" content="Muhammad Haris Khan">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How Cozy Shelf’s Level Solver Rejects Impossible Boards | Zoodle Studio">
+  <meta name="twitter:description" content="How Cozy Shelf generates its shelves, why balanced boards can still deadlock, and how a solver throws out layouts it cannot clear before you play.">
+  <meta name="twitter:image" content="https://zoodle.studio/img/og-card.jpg">
+  <link rel="preload" href="/fonts/Fredoka-700Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="/fonts/Fredoka-500Medium.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://zoodle.studio/guides/how-the-level-solver-works.html#article",
+      "headline": "How Cozy Shelf’s Level Solver Rejects Impossible Boards",
+      "description": "How Cozy Shelf generates its shelves, why balanced boards can still deadlock, and how a solver throws out layouts it cannot clear before you play.",
+      "image": [
+        "https://zoodle.studio/img/og-card.jpg",
+        "https://zoodle.studio/img/screens/02-corner-store-gameplay.jpg"
+      ],
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "inLanguage": "en",
+      "mainEntityOfPage": "https://zoodle.studio/guides/how-the-level-solver-works.html",
+      "author": {
+        "@type": "Person",
+        "@id": "https://zoodle.studio/about.html#muhammad-haris-khan",
+        "name": "Muhammad Haris Khan",
+        "jobTitle": "Founder",
+        "url": "https://zoodle.studio/about.html",
+        "worksFor": {
+          "@id": "https://zoodle.studio/#organization"
+        },
+        "sameAs": [
+          "https://www.instagram.com/hariskhan130/"
+        ]
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://zoodle.studio/#organization",
+        "name": "Zoodle Studio",
+        "url": "https://zoodle.studio/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://zoodle.studio/img/icon-512.png",
+          "width": 512,
+          "height": 512
+        }
+      },
+      "about": {
+        "@type": "VideoGame",
+        "name": "Cozy Shelf",
+        "url": "https://zoodle.studio/play/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://zoodle.studio/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://zoodle.studio/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How the Level Solver Works",
+          "item": "https://zoodle.studio/guides/how-the-level-solver-works.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6068214490919742"
+       crossorigin="anonymous"></script>
+</head>
+<body class="home guides-page">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Zoodle Studio home">
+        <img src="/img/zoodi.jpg" alt="Zoodi, the Zoodle Studio mascot" width="40" height="40" decoding="async">
+        <span>Zoodle <b>Studio</b></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav" id="main-nav" aria-label="Main">
+        <a href="/#games">Games</a>
+        <a href="/#web-games">Web Games</a>
+        <a href="/#our-story">Our Story</a>
+        <a href="/#how-to-play">How to Play</a>
+        <a href="/guides/" aria-current="page">Guides</a>
+        <a href="/#support">Support</a>
+        <a class="pill" href="/play/">Play Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="guides-hero" aria-labelledby="page-title">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/guides/">Guides</a> <span aria-hidden="true">›</span> <span aria-current="page">How the Level Solver Works</span></nav>
+        <span class="eyebrow">Developer article</span>
+        <h1 id="page-title">How Cozy Shelf’s Level Solver Rejects Impossible Boards</h1>
+        <p class="byline">By Muhammad Haris Khan, Founder of Zoodle Studio · Published <time datetime="2026-12-29">December 29, 2026</time></p>
+      </div>
+    </section>
+    <section class="guides-body">
+      <div class="wrap">
+      <article class="guide article">
+        <p class="lede">Fill a cabinet with random items and some of the results can’t be finished, however well you play. Cozy Shelf builds its levels at random, so it needs a way to catch those boards first. This article explains how our generator and solver work, using the rules and settings in the game’s own code.</p>
+
+        <h2>What the generator builds</h2>
+        <p>A Cozy Shelf cabinet is a grid of compartments. Each has three front slots and may have more rows hidden behind them. Level 1 has 9 compartments and 30 items. From Level 5 there are 15 or 20 compartments, and later boards hold up to 75 items of 20 different types.</p>
+        <p>The generator follows four steps:</p>
+        <ol>
+          <li><strong>Pick the items.</strong> It chooses types from the shops you have unlocked and adds them in complete sets of three.</li>
+          <li><strong>Fill the front.</strong> It shuffles the items into the front slots and leaves a few open: six on Level 1, but only two from Level 9.</li>
+          <li><strong>Fill the back.</strong> Everything left goes into the back rows, with fewer items in the deeper ones. Level 1 has one back row; from Level 9 there can be three.</li>
+          <li><strong>Add blockers.</strong> Chained compartments start at Level 4 and frosted items at Level 6.</li>
+        </ol>
+        <p>Blockers have limits of their own. A compartment never gets more than one frosted item, no type has more than two frosted copies, and ice is never placed inside a chained compartment.</p>
+
+        <h2>Why sets of three are not enough</h2>
+        <p>Dealing items in threes guarantees that no item is left without partners. It does not guarantee that you can bring those partners together, because a back row is locked in place until all three front slots before it are empty.</p>
+        <figure class="diagram">
+          <svg viewBox="0 0 480 400" role="img" aria-labelledby="occ-t occ-d">
+            <title id="occ-t">Front row and back row occlusion causing a deadlock</title>
+            <desc id="occ-d">Three compartments. Shelf 1 has two donuts and one empty slot in front, with nothing behind. Shelf 2 has milk, duck and cupcake in front, hiding a donut, milk and duck. Shelf 3 has milk, duck and cupcake in front, hiding a cupcake. The third donut sits behind Shelf 2 and cannot be reached with only one open slot.</desc>
+            <style>.diagram .b{font:700 20px Fredoka,Arial,sans-serif;fill:#3D2C1E}.diagram .s{font:600 18px Fredoka,Arial,sans-serif;fill:#6B5138}.diagram .w{font:700 20px Fredoka,Arial,sans-serif;fill:#fff}.diagram .ws{font:500 17px Fredoka,Arial,sans-serif;fill:#fff}</style>
+            <text x="188" y="26" text-anchor="middle" class="b">Front row</text>
+            <text x="382" y="26" text-anchor="middle" class="b">Back row (locked)</text>
+            <text x="16" y="88" class="b">Shelf 1</text>
+            <rect x="100" y="42" width="176" height="78" rx="12" fill="#FFF5DC" stroke="#8B5A2B" stroke-width="5"/>
+            <rect x="300" y="42" width="164" height="78" rx="12" fill="#E8D3AE" stroke="#B99566" stroke-width="3" stroke-dasharray="7 6"/>
+            <g transform="translate(110 57)"><circle cx="24" cy="24" r="20" fill="#F472B6"/><circle cx="24" cy="24" r="7" fill="#FFF5DC"/></g>
+            <g transform="translate(164 57)"><circle cx="24" cy="24" r="20" fill="#F472B6"/><circle cx="24" cy="24" r="7" fill="#FFF5DC"/></g>
+            <rect x="219" y="59" width="44" height="44" rx="10" fill="none" stroke="#3E9400" stroke-width="3" stroke-dasharray="6 5"/>
+            <text x="382" y="88" text-anchor="middle" class="s">empty</text>
+            <text x="16" y="182" class="b">Shelf 2</text>
+            <rect x="100" y="136" width="176" height="78" rx="12" fill="#FFF5DC" stroke="#8B5A2B" stroke-width="5"/>
+            <rect x="300" y="136" width="164" height="78" rx="12" fill="#E8D3AE" stroke="#B99566" stroke-width="3" stroke-dasharray="7 6"/>
+            <g transform="translate(110 151)"><path d="M11 16 24 5l13 11v27H11z" fill="#60A5FA"/><path d="M11 24h26v10H11z" fill="#fff"/></g>
+            <g transform="translate(164 151)"><ellipse cx="21" cy="31" rx="18" ry="12" fill="#FACC15"/><circle cx="31" cy="16" r="10" fill="#FACC15"/><path d="M39 14l8 4-8 3z" fill="#F97316"/><circle cx="33" cy="14" r="2" fill="#3D2C1E"/></g>
+            <g transform="translate(218 151)"><path d="M10 25h28l-5 19H15z" fill="#8B5A2B"/><path d="M7 26a17 17 0 0 1 34 0z" fill="#A78BFA"/><circle cx="24" cy="8" r="4" fill="#EF4444"/></g>
+            <g transform="translate(308 151)" opacity="0.55"><circle cx="24" cy="24" r="20" fill="#F472B6"/><circle cx="24" cy="24" r="7" fill="#FFF5DC"/></g>
+            <g transform="translate(358 151)" opacity="0.55"><path d="M11 16 24 5l13 11v27H11z" fill="#60A5FA"/><path d="M11 24h26v10H11z" fill="#fff"/></g>
+            <g transform="translate(408 151)" opacity="0.55"><ellipse cx="21" cy="31" rx="18" ry="12" fill="#FACC15"/><circle cx="31" cy="16" r="10" fill="#FACC15"/><path d="M39 14l8 4-8 3z" fill="#F97316"/><circle cx="33" cy="14" r="2" fill="#3D2C1E"/></g>
+            <rect x="304" y="145" width="54" height="60" rx="12" fill="none" stroke="#DC2626" stroke-width="4"/>
+            <text x="16" y="276" class="b">Shelf 3</text>
+            <rect x="100" y="230" width="176" height="78" rx="12" fill="#FFF5DC" stroke="#8B5A2B" stroke-width="5"/>
+            <rect x="300" y="230" width="164" height="78" rx="12" fill="#E8D3AE" stroke="#B99566" stroke-width="3" stroke-dasharray="7 6"/>
+            <g transform="translate(110 245)"><path d="M11 16 24 5l13 11v27H11z" fill="#60A5FA"/><path d="M11 24h26v10H11z" fill="#fff"/></g>
+            <g transform="translate(164 245)"><ellipse cx="21" cy="31" rx="18" ry="12" fill="#FACC15"/><circle cx="31" cy="16" r="10" fill="#FACC15"/><path d="M39 14l8 4-8 3z" fill="#F97316"/><circle cx="33" cy="14" r="2" fill="#3D2C1E"/></g>
+            <g transform="translate(218 245)"><path d="M10 25h28l-5 19H15z" fill="#8B5A2B"/><path d="M7 26a17 17 0 0 1 34 0z" fill="#A78BFA"/><circle cx="24" cy="8" r="4" fill="#EF4444"/></g>
+            <g transform="translate(358 245)" opacity="0.55"><path d="M10 25h28l-5 19H15z" fill="#8B5A2B"/><path d="M7 26a17 17 0 0 1 34 0z" fill="#A78BFA"/><circle cx="24" cy="8" r="4" fill="#EF4444"/></g>
+            <text x="240" y="346" text-anchor="middle" class="b">1 open slot, but Shelf 2 needs 3</text>
+            <text x="240" y="374" text-anchor="middle" class="s">The third donut can never slide forward.</text>
+          </svg>
+          <figcaption>A balanced board that is still impossible. Every item appears exactly three times, but the donut ringed in red is stuck behind a full front row.</figcaption>
+        </figure>
+        <p>Follow the donuts in this small example. Two are in the front row of Shelf 1, beside an empty slot. The third is behind Shelf 2, so you would have to move the milk, the duck and the cupcake out first. That takes three open slots elsewhere, and the board has one.</p>
+        <p>You can keep dragging items into that single gap, but the gap only moves around. The front rows show just two of each item, so there is no other set to make. This is a <strong>deadlock</strong>: moves are still possible, but none of them lead anywhere. We checked this example by searching every position it can reach, and none of them clears the board.</p>
+        <p>Real levels are larger, and chains and ice add more ways to get stuck. A chained compartment is closed until you clear enough sets elsewhere, and a frosted item can’t be moved out of the way. Counting items will not reveal these problems. The board has to be played.</p>
+
+        <h2>How the solver plays a board</h2>
+        <p>The solver is a small simulated player that follows your rules. It can’t drag frosted items, use chained compartments or spend boosters. It also chooses its moves from the front rows, without looking up what is hidden behind them. At each step it tries three things in order:</p>
+        <ol>
+          <li><strong>Finish a set.</strong> It looks for a type with three copies in the open front rows and a compartment where they can meet. If there are several options, it prefers the one that needs the least work. Moving an unwanted item out counts double compared with bringing a matching item in.</li>
+          <li><strong>Open a back row.</strong> If no set is possible, it finds the compartment with the fewest front items to move and empties it, as long as there is space for them elsewhere.</li>
+          <li><strong>Try something else.</strong> If neither works, it moves one random item to a random open slot and looks again.</li>
+        </ol>
+        <p>Each cleared set has the same effect as in the game: the row behind slides forward, every chain counts down by one and one frosted item thaws.</p>
+        <figure class="diagram">
+          <svg viewBox="0 0 480 610" role="img" aria-labelledby="loop-t loop-d">
+            <title id="loop-t">The level solver loop</title>
+            <desc id="loop-d">Step 1 generates candidate shelves. Step 2 simulates valid three-item matches. Step 3 checks whether the board is empty. If yes, the board is proven solvable and goes to the player. If the solver is stuck, it retries up to six runs, and if all six fail the layout is rejected and a new candidate is generated.</desc>
+            <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#6B5138"/></marker></defs>
+            <style>.diagram .ar{fill:none;stroke:#6B5138;stroke-width:4;marker-end:url(#ah)}</style>
+            <rect x="70" y="10" width="340" height="72" rx="16" fill="#243B94"/><text x="240" y="41" text-anchor="middle" class="w">1. Generate candidate shelves</text><text x="240" y="65" text-anchor="middle" class="ws">sets of 3, then chains and ice</text>
+            <path d="M240 82V120" class="ar"/>
+            <rect x="70" y="124" width="340" height="72" rx="16" fill="#1D4ED8"/><text x="240" y="155" text-anchor="middle" class="w">2. Simulate valid matches</text><text x="240" y="179" text-anchor="middle" class="ws">clear a 3-item set or open a back row</text>
+            <path d="M240 196V232" class="ar"/>
+            <path d="M240 236 370 300 240 364 110 300z" fill="#FFE7A3" stroke="#E0A800" stroke-width="4"/>
+            <text x="240" y="296" text-anchor="middle" class="b">3. Is the board</text><text x="240" y="320" text-anchor="middle" class="b">empty?</text>
+            <path d="M110 300H34V160H66" class="ar"/><text x="44" y="232" class="s">Not yet</text>
+            <path d="M240 364V404" class="ar"/><text x="252" y="390" class="s">Stuck</text>
+            <rect x="120" y="408" width="240" height="72" rx="16" fill="#B91C1C"/><text x="240" y="439" text-anchor="middle" class="w">4. Reject the layout</text><text x="240" y="463" text-anchor="middle" class="ws">only after 6 failed runs</text>
+            <path d="M120 444H12V46H66" class="ar"/><text x="20" y="434" class="s">New layout</text>
+            <path d="M370 300H420V524" class="ar"/><text x="376" y="290" class="s">Yes</text>
+            <rect x="50" y="530" width="380" height="72" rx="16" fill="#2F7000"/><text x="240" y="561" text-anchor="middle" class="w">5. Proven solvable: send to player</text><text x="240" y="585" text-anchor="middle" class="ws">the solver has already cleared it</text>
+          </svg>
+          <figcaption>The loop behind every new level. Apart from the last resort described below, a layout only reaches you after a simulated run has emptied it.</figcaption>
+        </figure>
+        <p>A run succeeds only when every front and back row is empty. It fails if there is no useful space left, or if it reaches 200 steps without finishing. Because some choices are random, one failed run proves very little, so the solver gets six attempts. If all six fail, the whole layout is thrown away and the generator starts a new one.</p>
+
+        <h2>How often boards are rejected</h2>
+        <p>For this article we added counters to a copy of the generator and built 100 boards for each of Levels 1 to 60, or 6,000 in total.</p>
+        <div class="table-scroll">
+          <table>
+            <caption>Layouts tested to produce 100 boards per level</caption>
+            <thead><tr><th scope="col">Levels</th><th scope="col">Layouts tested</th><th scope="col">Rejected</th><th scope="col">Rejection rate</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">1–5</th><td>500</td><td>0</td><td>0%</td></tr>
+              <tr><th scope="row">6–12</th><td>716</td><td>16</td><td>2.2%</td></tr>
+              <tr><th scope="row">13–60</th><td>5,087</td><td>287</td><td>5.6%</td></tr>
+              <tr><th scope="row">All</th><td>6,303</td><td>303</td><td>4.8%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The early levels have enough open space that the solver cleared every layout. Rejections began at Level 6, where ice first appears, and became more common as space ran short. No successful run needed more than 40 steps, which is why a limit of 200 is generous.</p>
+
+        <h2>What the solver does not promise</h2>
+        <p>The solver has limits, and they are worth knowing:</p>
+        <ul>
+          <li><strong>It can reject a good board.</strong> It plays by simple priorities and does not search every possible move. Some of those 303 layouts could probably be cleared. We would rather lose a playable board than send you an impossible one.</li>
+          <li><strong>It ignores the clock.</strong> It proves that a route exists, not that the route is quick. Timers are set separately, and our <a href="/guides/winning-timed-levels.html">timed levels guide</a> lists them.</li>
+          <li><strong>It can’t protect you from every move.</strong> A solvable board can still become stuck if you fill your last open slots carelessly. Thawing is random too, so your ice may melt in a different order.</li>
+          <li><strong>There is a last resort.</strong> If 80 layouts in a row failed, the game would use the last balanced one so that you were not left waiting. That never happened in our 6,000 boards.</li>
+        </ul>
+
+        <h2>What this means when you play</h2>
+        <p>The solver’s priorities make a good plan for people as well. Finish the set that needs the fewest moves. When there isn’t one, empty the front row that is easiest to clear. Above all, protect your open slots, because running out of space is what turns a solvable board into a deadlock. If you do get stuck, our <a href="/guides/complete-booster-guide.html">booster guide</a> explains which tool can help.</p>
+        <p class="guide-cta"><a class="btn btn-play" href="/play/"><span class="tri" aria-hidden="true"></span>Play Cozy Shelf Now</a></p>
+      </article>
+      <aside class="author-box" aria-label="About the author">
+        <img src="/img/zoodi.jpg" alt="Zoodi, the Zoodle Studio mascot" width="72" height="72" loading="lazy" decoding="async">
+        <div>
+          <h2>About the author</h2>
+          <p><strong>Muhammad Haris Khan</strong> is the founder of Zoodle Studio and the developer of Cozy Shelf, including the rules that generate its levels and the solver that checks them. Spotted a mistake in this article? <a href="/contact.html">Tell us</a> or read more <a href="/about.html">about the studio</a>.</p>
+        </div>
+      </aside>
+      <aside class="more-guides" aria-label="More guides">
+        <h2>More Cozy Shelf guides</h2>
+        <ul><li><a href="/guides/winning-timed-levels.html">How to Win Timed Levels in Cozy Shelf: Real Timers and Sorting Strategies</a></li><li><a href="/guides/complete-booster-guide.html">The Complete Cozy Shelf Booster Guide: Tier List, Ice and Chains</a></li><li><a href="/guides/behind-the-scenes.html">How We Built Cozy Shelf: Behind the Scenes at Zoodle Studio</a></li></ul>
+        <a class="more" href="/guides/">All strategy guides →</a>
+      </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer site-footer--full" id="support">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="Zoodle Studio home">
+          <img src="/img/zoodi.jpg" alt="Zoodi, the Zoodle Studio mascot" width="40" height="40" loading="lazy" decoding="async">
+          <span>Zoodle <b>Studio</b></span>
+        </a>
+        <p>Cozy casual games made with love. Our purpose: bring cozy joy to every screen.</p>
+      </div>
+      <nav aria-label="Games">
+        <h3>Games</h3>
+        <a href="/play/">Cozy Shelf (Web)</a>
+        <a href="/#how-to-play">How to Play</a>
+        <a href="/guides/">Strategy Guides</a>
+      </nav>
+      <nav aria-label="Studio">
+        <h3>Studio</h3>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/#our-story">Our Story</a>
+        <a href="/#web-games">What’s New</a>
+      </nav>
+      <nav aria-label="Support">
+        <h3>Support</h3>
+        <a href="mailto:support@zoodle.studio">support@zoodle.studio</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+      </nav>
+    </div>
+    <div class="wrap footer-social" aria-label="Follow and share">
+      <a class="ig-pill" href="https://www.instagram.com/hariskhan130/" target="_blank" rel="noopener" aria-label="Creator on Instagram: @hariskhan130"><svg class="ig-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg><span>@hariskhan130</span></a>
+      <a class="ig-pill" href="https://www.instagram.com/Zooodlestudio/" target="_blank" rel="noopener" aria-label="Zoodle Studio on Instagram: @Zooodlestudio"><svg class="ig-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg><span>@Zooodlestudio</span></a>
+      <div class="cz-pills"><button class="cz-pill" type="button" data-cozy="rate">⭐ Rate Us</button><button class="cz-pill" type="button" data-cozy="share">🔗 Share Us</button></div>
+    </div>
+    <div class="wrap footer-base">
+      <span>© <span id="year">2026</span> Zoodle Studio. All rights reserved.</span>
+      <span>Google Play is a trademark of Google LLC.</span>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    document.getElementById('year').textContent = new Date().getFullYear();
+    var toggle = document.querySelector('.nav-toggle');
+    var nav = document.getElementById('main-nav');
+    toggle.addEventListener('click', function () {
+      var open = nav.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    });
+  })();
+  </script>
+  <script src="/js/cozy-share.js" defer></script>
+</body>
+</html>
