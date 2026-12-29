@@ -460,15 +460,13 @@ a.badge-soon:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px
 /* ── Our Games + featured devlog card ── */
 .game-card .news-media { height: 240px; }
 .game-card .news-media img { max-height: 210px; }
-.media-night { background: radial-gradient(circle at 50% 45%, rgba(250, 204, 21, 0.28), transparent 55%), linear-gradient(135deg, var(--royal-ink), var(--night)); }
-.game-two { font-weight: 700; font-size: 5.5rem; line-height: 1; color: var(--gold); text-shadow: 0 5px 0 rgba(0, 0, 0, 0.35); }
 .tag--live { background: #E3F7D2; color: #2F7000; }
-.tag--dev { background: #FFF1CF; color: #7A4E00; }
 .game-card .ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 20px; }
 .news-body .card-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: auto 0 0; }
 .card-links a { font-weight: 700; color: var(--royal-bright); }
 .news-card--featured { grid-column: 1 / -1; }
 @media (min-width: 721px) {
+  .news-card--featured.game-card .news-media { flex-basis: 40%; height: auto; min-height: 280px; }
   .news-card--featured { flex-direction: row; }
   .news-card--featured .news-media { flex: 0 0 34%; height: 260px; }
   .news-card--featured .news-body { justify-content: center; padding: 28px 32px; }
